@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom — Bnf Wear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --white: #ffffff;
+        --off-white: #f8f8f8;
+        --black: #1a1a1a;
+        --gray: #6b6b6b;
+        --gray-light: #e5e5e5;
+        --max-width: 1200px;
+        --header-height: 72px;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: var(--white);
+        color: var(--black);
+        line-height: 1.6;
+        font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        height: var(--header-height);
+      }
+      .header-inner {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 32px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .nav {
+        display: flex;
+        gap: 36px;
+      }
+      .nav a {
+        font-size: 0.9rem;
+        font-weight: 400;
+        transition: opacity 0.2s;
+        position: relative;
+        padding-bottom: 4px;
+      }
+      .nav a:hover {
+        opacity: 0.6;
+      }
+      .nav a.active {
+        font-weight: 600;
+      }
+      .nav a.active::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1.5px;
+        background: var(--black);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: inherit;
+        font-weight: 500;
+        font-size: 0.875rem;
+        border: none;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        border-radius: 6px;
+      }
+      .btn-primary {
+        background: var(--black);
+        color: var(--white);
+        padding: 12px 24px;
+      }
+      .btn-primary:hover {
+        background: #333;
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--black);
+        border: 1.5px solid var(--black);
+        padding: 11px 24px;
+      }
+      .btn-outline:hover {
+        background: var(--black);
+        color: var(--white);
+      }
+      .btn-white {
+        background: var(--white);
+        color: var(--black);
+        padding: 16px 36px;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      .btn-white:hover {
+        background: #f0f0f0;
+        transform: translateY(-1px);
+      }
+      .btn-sm {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+      }
+      .page-header {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 64px 32px 40px;
+        text-align: center;
+      }
+      .page-header h1 {
+        font-size: 2.75rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 12px;
+      }
+      .page-header p {
+        font-size: 1.05rem;
+        color: var(--gray);
+        font-weight: 300;
+        margin-bottom: 28px;
+      }
+      .accent-line {
+        width: 48px;
+        height: 1.5px;
+        background: var(--black);
+        margin: 0 auto;
+      }
+      .section {
+        padding: 60px 32px 100px;
+      }
+      .section-inner {
+        max-width: var(--max-width);
+        margin: 0 auto;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 32px;
+        margin-bottom: 80px;
+      }
+      .step {
+        text-align: center;
+        padding: 32px 20px;
+      }
+      .step-num {
+        width: 40px;
+        height: 40px;
+        border: 1.5px solid var(--black);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin: 0 auto 20px;
+      }
+      .step h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .step p {
+        font-size: 0.85rem;
+        color: var(--gray);
+        font-weight: 300;
+        line-height: 1.6;
+      }
+      .form-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: start;
+      }
+      .form-card {
+        background: var(--off-white);
+        border-radius: 12px;
+        padding: 40px;
+      }
+      .form-card h2 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: -0.02em;
+      }
+      .form-card .form-desc {
+        font-size: 0.9rem;
+        color: var(--gray);
+        font-weight: 300;
+        margin-bottom: 32px;
+      }
+      .form-group {
+        margin-bottom: 24px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+        font-family: inherit;
+        border: 1.5px solid var(--gray-light);
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--black);
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--black);
+      }
+      .form-group textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .option-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .option-chip {
+        padding: 10px;
+        text-align: center;
+        font-size: 0.8rem;
+        border: 1.5px solid var(--gray-light);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: var(--white);
+      }
+      .option-chip:hover,
+      .option-chip.active {
+        border-color: var(--black);
+        background: var(--black);
+        color: var(--white);
+      }
+      .form-submit {
+        width: 100%;
+        padding: 16px;
+        font-size: 1rem;
+        margin-top: 8px;
+      }
+      .info-side h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        letter-spacing: -0.02em;
+      }
+      .info-side p {
+        font-size: 0.95rem;
+        color: var(--gray);
+        font-weight: 300;
+        margin-bottom: 32px;
+        line-height: 1.7;
+      }
+      .info-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .info-list li {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .info-icon {
+        width: 36px;
+        height: 36px;
+        border: 1.5px solid var(--black);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .info-list h4 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .info-list p {
+        font-size: 0.85rem;
+        color: var(--gray);
+        font-weight: 300;
+        margin: 0;
+      }
+      .cta-section {
+        background: var(--black);
+        color: var(--white);
+        text-align: center;
+        padding: 100px 32px;
+      }
+      .cta-section h2 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 14px;
+      }
+      .cta-section p {
+        font-size: 1.05rem;
+        font-weight: 300;
+        opacity: 0.8;
+        margin-bottom: 36px;
+      }
+      .footer {
+        border-top: 1px solid var(--gray-light);
+        padding: 48px 32px 32px;
+      }
+      .footer-inner {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+      .footer-logo {
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+      .footer-nav {
+        display: flex;
+        gap: 28px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .footer-nav a {
+        font-size: 0.875rem;
+        color: var(--gray);
+        transition: color 0.2s;
+      }
+      .footer-nav a:hover {
+        color: var(--black);
+      }
+      .footer-social {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-social a {
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--gray-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+      }
+      .footer-social a:hover {
+        border-color: var(--black);
+        background: var(--black);
+        color: var(--white);
+      }
+      .footer-social svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+      .footer-copy {
+        font-size: 0.8rem;
+        color: var(--gray);
+        font-weight: 300;
+      }
+      @media (max-width: 900px) {
+        .steps {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .form-section {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+      }
+      @media (max-width: 768px) {
+        .header-inner {
+          padding: 0 20px;
+        }
+        .nav {
+          display: none;
+        }
+        .page-header {
+          padding: 48px 20px 32px;
+        }
+        .page-header h1 {
+          font-size: 2rem;
+        }
+        .section {
+          padding: 40px 20px 80px;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .form-card {
+          padding: 28px 20px;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .option-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .cta-section h2 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">Bnf Wear</a>
+        <nav class="nav">
+          <a href="index.html">Beranda</a>
+          <a href="produk.html">Produk</a>
+          <a href="custom.html" class="active">Custom</a>
+          <a href="koleksi.html">Koleksi</a>
+          <a href="tentang.html">Tentang Kami</a>
+        </nav>
+        <a href="custom.html" class="btn btn-primary btn-sm">Pesan Sekarang</a>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <h1>Custom</h1>
+      <p>
+        Buat kaos sesuai keinginanmu — desain, bahan, dan potongan bebas request
+      </p>
+      <div class="accent-line"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Pilih Spesifikasi</h3>
+            <p>
+              Tentukan potongan, bahan, warna, dan ukuran yang kamu inginkan.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Kirim Desain</h3>
+            <p>Upload file desain atau deskripsikan ide kamu kepada kami.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Konfirmasi</h3>
+            <p>Kami review &amp; konfirmasi detail sebelum produksi dimulai.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3>Produksi &amp; Kirim</h3>
+            <p>
+              Kaos diproduksi dengan kualitas premium lalu dikirim ke alamatmu.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-card">
+            <h2>Formulir Pesanan Custom</h2>
+            <p class="form-desc">
+              Isi detail di bawah. Tim kami akan menghubungi kamu dalam 1×24
+              jam.
+            </p>
+            <form>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nama Lengkap</label
+                  ><input type="text" placeholder="Nama kamu" required />
+                </div>
+                <div class="form-group">
+                  <label>Nomor WhatsApp</label
+                  ><input type="tel" placeholder="08xxxxxxxxxx" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Potongan</label>
+                <div class="option-grid">
+                  <div class="option-chip active">Regular</div>
+                  <div class="option-chip">Slim / Fit</div>
+                  <div class="option-chip">Boxy</div>
+                  <div class="option-chip">Oversize</div>
+                  <div class="option-chip">Longsleeve</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Bahan</label>
+                <div class="option-grid">
+                  <div class="option-chip">20s</div>
+                  <div class="option-chip active">24s</div>
+                  <div class="option-chip">30s</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Warna Kaos</label
+                  ><input type="text" placeholder="Contoh: Hitam, Navy" />
+                </div>
+                <div class="form-group">
+                  <label>Ukuran &amp; Qty</label
+                  ><input type="text" placeholder="Contoh: M×2, L×3" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Deskripsi / Catatan Desain</label
+                ><textarea
+                  placeholder="Jelaskan desain yang diinginkan, posisi sablon, warna tinta, dll."
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label>Link File Desain (opsional)</label
+                ><input type="url" placeholder="Google Drive / Dropbox link" />
+              </div>
+              <button type="submit" class="btn btn-primary form-submit">
+                Kirim Pesanan Custom
+              </button>
+            </form>
+          </div>
+
+          <div class="info-side">
+            <h2>Kenapa Custom di Bnf Wear?</h2>
+            <p>
+              Kami fokus pada kualitas hasil akhir. Setiap pesanan dikerjakan
+              dengan teliti menggunakan bahan premium dan teknik sablon terbaik.
+            </p>
+            <ul class="info-list">
+              <li>
+                <div class="info-icon">01</div>
+                <div>
+                  <h4>Bahan Premium</h4>
+                  <p>Cotton Combed 20s / 24s / 30s pilihan grade A.</p>
+                </div>
+              </li>
+              <li>
+                <div class="info-icon">02</div>
+                <div>
+                  <h4>Sablon Berkualitas</h4>
+                  <p>Teknik sablon rapi, tahan lama, dan tajam.</p>
+                </div>
+              </li>
+              <li>
+                <div class="info-icon">03</div>
+                <div>
+                  <h4>Minimum Fleksibel</h4>
+                  <p>Bisa order satuan hingga ratusan pcs.</p>
+                </div>
+              </li>
+              <li>
+                <div class="info-icon">04</div>
+                <div>
+                  <h4>Konsultasi Gratis</h4>
+                  <p>Tim kami siap bantu wujudkan ide desainmu.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Lebih suka desain siap pakai?</h2>
+      <p>Jelajahi koleksi eksklusif kami yang sudah siap dipesan.</p>
+      <a href="koleksi.html" class="btn btn-white">Lihat Koleksi</a>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-logo">Bnf Wear</div>
+        <nav class="footer-nav">
+          <a href="index.html">Beranda</a><a href="produk.html">Produk</a
+          ><a href="custom.html">Custom</a><a href="koleksi.html">Koleksi</a
+          ><a href="tentang.html">Tentang Kami</a>
+        </nav>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"
+              /></svg
+          ></a>
+          <a href="#" aria-label="WhatsApp"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              /></svg
+          ></a>
+          <a href="#" aria-label="TikTok"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"
+              /></svg
+          ></a>
+        </div>
+        <p class="footer-copy">© 2026 Bnf Wear. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      document.querySelectorAll(".option-chip").forEach((chip) => {
+        chip.addEventListener("click", function () {
+          const parent = this.parentElement;
+          parent
+            .querySelectorAll(".option-chip")
+            .forEach((c) => c.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
